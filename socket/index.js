@@ -4,7 +4,7 @@ import {v4 as uuid} from "uuid"
 import dotenv from "dotenv"
 dotenv.config()
 const server=http.createServer()
-const port = process.env.PORT || 8000
+const port = process.env.PORT || 5000
 
 const io=new Server (server, {cors: {origin:"*"}})
 const waitingQueue = []
@@ -51,3 +51,4 @@ io.on("connection",(socket)=>{
 server.listen(port,()=>
     {console.log("server is started at",port)
 })
+

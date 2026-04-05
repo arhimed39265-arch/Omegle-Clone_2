@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  socket:
+    build: ./socket
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+
+  web:
+    build: 
+      context: ./web
+      args:
+        # Для локального теста подставляем localhost
+        - NEXT_PUBLIC_SOCKET_URL=http://localhost:8000
+        # Вставьте сюда ваши реальные ключи для локального тестирования (в кавычках)
+        - NEXT_PUBLIC_ZEGO_APP_ID="625462085"
+        - NEXT_PUBLIC_ZEGO_SERVER_SECRET="743d391ed4109a2daebd49730dfdebb1"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - socket
+    restart: unless-stopped
